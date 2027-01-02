@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小太陽寶貝屋 — 幼兒與親子互動繪本遊戲館</title>
+    <link rel="icon" type="image/jpeg" href="./cny/images/logo-little-sun.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #5d4037;
+        --muted: #8d6e63;
+        --cream: #fff9ec;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        color: var(--ink);
+        background-color: var(--cream);
+        background-image:
+          radial-gradient(circle at 14% 12%, rgba(255, 224, 130, 0.42) 0%, transparent 36%),
+          radial-gradient(circle at 86% 16%, rgba(255, 183, 178, 0.3) 0%, transparent 38%),
+          radial-gradient(circle at 50% 92%, rgba(168, 230, 207, 0.34) 0%, transparent 44%);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 18px 56px;
+      }
+      .hero {
+        background: #ffffff;
+        border-radius: 2rem;
+        border: 3px solid rgba(255, 244, 224, 0.98);
+        box-shadow:
+          0 14px 30px -8px rgba(180, 128, 72, 0.18),
+          inset 0 -6px 12px rgba(255, 200, 130, 0.24);
+        padding: 28px 22px;
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .sun-avatar {
+        width: 146px;
+        height: 146px;
+        border-radius: 1.9rem;
+        object-fit: contain;
+        background: #c898a7;
+        border: 6px solid #f2c94c;
+        box-shadow: 0 0 0 3px #c8232c, 0 12px 26px rgba(180, 90, 50, 0.3);
+        animation: floatSlow 3.8s ease-in-out infinite;
+      }
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      .pill {
+        display: inline-block;
+        background: #fef3c7;
+        border: 2px solid #fcd34d;
+        color: #92400e;
+        font-weight: 900;
+        font-size: 0.85rem;
+        padding: 5px 15px;
+        border-radius: 9999px;
+        margin-top: 12px;
+      }
+      h1 {
+        margin: 10px 0 6px;
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 900;
+        letter-spacing: 0.04em;
+      }
+      .subtitle {
+        margin: 0 auto 18px;
+        max-width: 620px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .share-all-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(180deg, #ffe57f, #ffc107);
+        color: var(--ink);
+        border: none;
+        border-radius: 9999px;
+        padding: 11px 22px;
+        font-size: 0.98rem;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 6px 0 rgba(160, 110, 40, 0.22), 0 10px 18px rgba(180, 128, 72, 0.2);
+        transition: transform 0.14s ease;
+      }
+      .share-all-btn:hover { transform: translateY(-2px); }
+      .share-all-btn:active { transform: translateY(3px); }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 22px;
+      }
+      .card {
+        background: #ffffff;
+        border-radius: 1.85rem;
+        border: 3px solid #fff3dc;
+        box-shadow:
+          0 12px 24px -6px rgba(180, 128, 72, 0.16),
+          inset 0 -5px 10px rgba(255, 210, 150, 0.18);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 32px -8px rgba(180, 128, 72, 0.24);
+      }
+      .cover-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: #fff3dc;
+      }
+      .cover-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 5px 13px;
+        border-radius: 9999px;
+        color: #fff;
+        font-weight: 900;
+        font-size: 0.8rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+      }
+      .card-body {
+        padding: 18px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .card-title {
+        margin: 0 0 6px;
+        font-size: 1.4rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .card-desc {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 700;
+        line-height: 1.55;
+        flex: 1;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .chip {
+        background: #fff8ea;
+        border: 1.5px solid #ffe4b5;
+        color: #7d5a4f;
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 9999px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .play-btn {
+        flex: 1;
+        text-decoration: none;
+        text-align: center;
+        color: #ffffff;
+        font-weight: 900;
+        font-size: 1.05rem;
+        padding: 12px 16px;
+        border-radius: 9999px;
+        box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+        transition: transform 0.14s ease;
+      }
+      .play-btn:hover { transform: translateY(-1px); }
+      .play-btn:active { transform: translateY(3px); }
+      .copy-btn {
+        background: #fff5e4;
+        color: var(--ink);
+        border: 2px solid #ffe0b2;
+        border-radius: 9999px;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        font-weight: 900;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .copy-btn:hover { background: #ffecd0; }
+      footer {
+        text-align: center;
+        margin-top: 34px;
+        color: #a1887f;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: #5d4037;
+        color: #fffdf8;
+        padding: 12px 22px;
+        border-radius: 9999px;
+        font-weight: 900;
+        font-size: 0.95rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 100;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <img class="sun-avatar" src="./cny/images/logo-little-sun.jpg" alt="小太陽寶貝屋官方商標" />
+        <div><span class="pill">🌞 小太陽寶貝屋・互動繪本語音遊戲館</span></div>
+        <h1>小太陽寶貝屋</h1>
+        <p class="subtitle" style="margin-bottom: 0;">
+          專為學齡前小寶貝打造的零挫敗感語音繪本樂園！點下面任一張遊戲卡片就能立刻開始玩，每個人的星星和圖鑑進度都會自動保存在自己的手機或平板裡喔！
+        </p>
+      </section>
+
+      <section id="games-grid" class="grid" aria-label="遊戲清單"></section>
+
+      <footer>
+        ✨ 小太陽寶貝屋持續成長中，未來還會推出更多可愛繪本主題遊戲！
+      </footer>
+    </main>
+
+    <script>
+      /**
+       * 之後新增第 4 款、第 5 款遊戲時，只要在這個陣列多加一筆即可！
+       */
+      const GAMES = [
+        {
+          id: 'train',
+          path: './train/',
+          emoji: '🚂',
+          title: '環島小火車',
+          badge: '手繪水彩繪本風・最新',
+          badgeColor: '#E76F51',
+          btnGradient: 'linear-gradient(180deg, #F4B942, #E09120)',
+          cover: './train/images/hero-train-rescue.jpg',
+          desc: '手繪水彩台灣旅遊繪本！從中彰投出發順時針環島 6 大生活圈、進小站接 18 隻當地特色動物上火車，環島完成解鎖救援總部，收集 51 張台灣縣市景點美食明信片與 6 枚獨特造型救援勳章！',
+          chips: ['🚂 中彰投順時針環島', '🐾 18 隻當地動物乘客', '🚒 6 區救援與獨特勳章', '📮 51 張景點美食明信片'],
+        },
+        {
+          id: 'ocean',
+          path: './ocean/',
+          emoji: '🐟',
+          title: '泡泡大食客・海底大魚吃小魚',
+          badge: '卡通街機海洋風',
+          badgeColor: '#0284C7',
+          btnGradient: 'linear-gradient(180deg, #38BDF8, #0284C7)',
+          cover: './ocean/images/hero-ocean-frenzy.jpg',
+          desc: '鮮豔卡通街機海洋大作戰！支援「暖心寶貝零挫敗」與「冒險挑戰」親子雙模式，用虛擬搖桿與專屬大招操控 3 位小魚英雄，從 Lv.1 一路進化到 Lv.6 稱霸四大海域收服呆萌海王！',
+          chips: ['🕹️ 搖桿＋大招爽玩', '🫧 暖心／冒險雙模式', '👑 4 大海域＋無盡', '🐟 24 種動態魚圖鑑'],
+        },
+        {
+          id: 'cny',
+          path: './cny/',
+          emoji: '🏮',
+          title: '暖暖過年繪本・放煙火逗年獸',
+          badge: '3–6 歲有聲繪本',
+          badgeColor: '#C8232C',
+          btnGradient: 'linear-gradient(180deg, #E5383B, #B01620)',
+          cover: './cny/images/hero-cny-town.jpg',
+          desc: '全語音立體剪紙過年繪本！不需識字，只要邊聽故事邊點圖解謎（大掃除、買年貨、貼春聯倒福、吃年夜飯、穿新衣拜年收紅包），還有超逗趣「放煙火逗閃躲年獸」無限暢玩！',
+          chips: ['📖 8 頁有聲繪本', '🎆 煙火逗閃躲年獸', '👘 一鍵穿過年新衣', '🔊 台灣國語＋注音'],
+        },
+        {
+          id: 'dino',
+          path: './dino/',
+          emoji: '🦕',
+          title: '恐龍大冒險（幼兒版 D&D）',
+          badge: '吉卜力繪本風',
+          badgeColor: '#F2743B',
+          btnGradient: 'linear-gradient(180deg, #FF9F68, #F2743B)',
+          cover: './dino/images/hero-dino-house.jpg',
+          desc: '選恐龍英雄擲 D6 彩虹大骰子！在 4 大遠古地城挑戰數數量、辨識數字、40 個常用英文與 11 種創意形狀，開寶箱收集 16 種遠古寶物與 36 隻白堊紀有聲圖鑑！',
+          chips: ['🎲 D6 升難度骰子', '🔤 40 常用英文與 11 形狀', '🎒 16 種地城寶物', '🥚 36 隻白堊紀圖鑑'],
+        },
+        {
+          id: 'zodiac',
+          path: './zodiac/',
+          emoji: '🐾',
+          title: '趣味遊戲-十二生肖',
+          badge: '12 款暖色互動遊戲',
+          badgeColor: '#E09132',
+          btnGradient: 'linear-gradient(180deg, #E8B86A, #D98A36)',
+          cover: './zodiac/images/cover-zodiac-friends.jpg',
+          desc: '依子鼠到亥豬順序打造 12 款暖色繪本語音遊戲！包含找不同、野餐猜猜看、聽聲音找職業、剪影配對、小故事答題、拼圖、翻翻樂、職業工具、森林躲貓貓、點心市集數數、分類達人與過河踏石頭，支援初／中／高級自由切換與 12 生肖童謠徽章！',
+          chips: ['🧩 12 生肖 12 款遊戲', '🌱 初／中／高級切換', '🪨 過河・野餐・分類', '🔊 台灣國語配音'],
+        },
+        {
+          id: 'classics',
+          path: './classics/',
+          emoji: '📖',
+          title: '三字經・弟子規快樂唸經典',
+          badge: '看圖聽故事唸經典',
+          badgeColor: '#3BB84C',
+          btnGradient: 'linear-gradient(180deg, #6EDB7A, #3BB84C)',
+          cover: './classics/images/scene-seasons.jpg',
+          desc: '用溫柔故事與可愛插畫陪伴孩子快樂朗讀《三字經》與《弟子規》，附完整台灣注音標示、慢慢唸語速與小太陽貼紙收藏牆！',
+          chips: ['📚 三字經與弟子規', '✨ 完整台灣注音', '⭐ 小太陽貼紙牆', '🐢 慢慢唸模式'],
+        },
+      ];
+
+      const grid = document.getElementById('games-grid');
+      GAMES.forEach((g) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="cover-wrap">
+            <img src="${g.cover}" alt="${g.title}" loading="lazy" />
+            <span class="tag" style="background:${g.badgeColor}">${g.badge}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title"><span>${g.emoji}</span><span>${g.title}</span></h2>
+            <p class="card-desc">${g.desc}</p>
+            <div class="chips">${g.chips.map((c) => `<span class="chip">${c}</span>`).join('')}</div>
+            <div class="actions">
+              <a class="play-btn" href="${g.path}" style="background:${g.btnGradient}">開始玩 ▶</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    </script>
+  </body>
+</html>

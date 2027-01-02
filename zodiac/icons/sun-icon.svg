@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#FDF7EE"/>
+  <circle cx="256" cy="256" r="196" fill="#FBF1DC"/>
+  <!-- Soft warm sun rays -->
+  <g stroke="#E6B86A" stroke-width="22" stroke-linecap="round">
+    <line x1="256" y1="68" x2="256" y2="106"/>
+    <line x1="256" y1="406" x2="256" y2="444"/>
+    <line x1="68" y1="256" x2="106" y2="256"/>
+    <line x1="406" y1="256" x2="444" y2="256"/>
+    <line x1="123" y1="123" x2="150" y2="150"/>
+    <line x1="362" y1="362" x2="389" y2="389"/>
+    <line x1="389" y1="123" x2="362" y2="150"/>
+    <line x1="150" y1="362" x2="123" y2="389"/>
+  </g>
+  <!-- Smiling warm sun face -->
+  <circle cx="256" cy="256" r="118" fill="#F2CA74" stroke="#5C4738" stroke-width="14"/>
+  <ellipse cx="200" cy="272" rx="18" ry="11" fill="#E89B72" opacity="0.65"/>
+  <ellipse cx="312" cy="272" rx="18" ry="11" fill="#E89B72" opacity="0.65"/>
+  <circle cx="218" cy="242" r="11" fill="#5C4738"/>
+  <circle cx="294" cy="242" r="11" fill="#5C4738"/>
+  <path d="M 226 280 Q 256 306 286 280" fill="none" stroke="#5C4738" stroke-width="12" stroke-linecap="round"/>
+</svg>

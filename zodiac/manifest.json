@@ -1,0 +1,19 @@
+{
+  "name": "小太陽寶貝屋 — 十二生肖",
+  "short_name": "小太陽寶貝屋",
+  "description": "專為 3–6 歲設計的暖色繪本風十二生肖語音互動遊戲",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FDF7EE",
+  "theme_color": "#FDF7EE",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./images/logo-little-sun.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
